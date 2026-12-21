@@ -120,9 +120,12 @@ header a.hw svg{width:18px;height:18px;color:var(--cta-icon)}
 .nav{display:flex;gap:10px;margin-top:6px}
 .nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
 .nav button:hover{border-color:var(--ink)}
-.morebtn{margin-top:22px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:600 16px Hind,sans-serif;cursor:pointer}
-.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:24px}
-.all[hidden]{display:none}
+.niches{display:flex;gap:8px;overflow-x:auto;padding:22px 20px 4px;margin:0 -20px;scrollbar-width:none}
+.niches::-webkit-scrollbar{display:none}
+.niches button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Hind,sans-serif;cursor:pointer;white-space:nowrap}
+.niches button small{font-weight:500;color:var(--muted);margin-left:6px}
+.niches button[aria-pressed=true]{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+.niches button[aria-pressed=true] small{color:inherit;opacity:.8}
 .note{margin-top:20px;font-size:14px;color:var(--muted);max-width:60ch}
 
 /* Steps */
@@ -205,11 +208,10 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--top-ink) 15%,transpare
   <section class="sec" id="samples">
     <div class="wrap">
       <h2>Reels like these, for your product</h2>
-      <p class="lead">Tap a reel to play it with sound.</p>
+      <p class="lead">Pick your type of shop, then tap a reel to play it with sound.</p>
+      <div class="niches" id="niches" role="group" aria-label="Show reels for a type of shop"></div>
       <div class="strip" id="strip" tabindex="0" aria-label="Sample reels, scroll sideways"></div>
       <div class="nav"><button type="button" id="prev" aria-label="Previous reels">←</button><button type="button" id="next" aria-label="Next reels">→</button></div>
-      <button type="button" class="morebtn" id="more" aria-expanded="false" aria-controls="all"></button>
-      <div class="all" id="all" hidden></div>
       <p class="note">These samples are our own, made with AI to show the style. They aren't client work, and the people and voices in them are AI-generated.</p>
     </div>
   </section>
@@ -300,31 +302,33 @@ drawOffer(); setInterval(drawOffer, 60000);
 const reels = [{"v": "boutique", "t": "Boutique ad", "c": "Clothing"}, {"v": "jewellery", "t": "Jewellery shop ad", "c": "Jewellery"}, {"v": "clothing", "t": "Women's clothing ad", "c": "Clothing"}, {"v": "salon", "t": "Salon clip", "c": "Beauty and salon"}, {"v": "bag", "t": "Leather handbag", "c": "Bags and shoes"}, {"v": "kitchen", "t": "Homemade mango pickle", "c": "Food"}, {"v": "lamp", "t": "Table lamp", "c": "Home and lifestyle"}, {"v": "gadget", "t": "Wireless earbuds", "c": "Gadgets"}, {"v": "jhumka", "t": "Oxidised jhumkas", "c": "Jewellery"}, {"v": "bangles", "t": "Glass bangles", "c": "Jewellery"}, {"v": "mangalsutra", "t": "Mangalsutra", "c": "Jewellery"}, {"v": "anklet", "t": "Silver payal", "c": "Jewellery"}, {"v": "choker", "t": "Kundan choker", "c": "Jewellery"}, {"v": "saree", "t": "Silk saree", "c": "Clothing"}, {"v": "coord", "t": "Linen co-ord set", "c": "Clothing"}, {"v": "tshirt", "t": "Oversized tee", "c": "Clothing"}, {"v": "lehenga", "t": "Party lehenga", "c": "Clothing"}, {"v": "shirt", "t": "Men's linen shirt", "c": "Clothing"}, {"v": "dupatta", "t": "Bandhani dupatta", "c": "Clothing"}, {"v": "nightsuit", "t": "Cotton night suit", "c": "Clothing"}, {"v": "lipstick", "t": "Matte lipstick", "c": "Beauty and salon"}, {"v": "hairoil", "t": "Hair oil", "c": "Beauty and salon"}, {"v": "nailpaint", "t": "Nail paint", "c": "Beauty and salon"}, {"v": "facemask", "t": "Clay face mask", "c": "Beauty and salon"}, {"v": "tote", "t": "Canvas tote", "c": "Bags and shoes"}, {"v": "sling", "t": "Sling bag", "c": "Bags and shoes"}, {"v": "backpack", "t": "Laptop backpack", "c": "Bags and shoes"}, {"v": "clutch", "t": "Party clutch", "c": "Bags and shoes"}, {"v": "sneakers", "t": "White sneakers", "c": "Bags and shoes"}, {"v": "home", "t": "Boucle cushion", "c": "Home and lifestyle"}, {"v": "bedsheet", "t": "Cotton bedsheet", "c": "Home and lifestyle"}, {"v": "curtains", "t": "Sheer curtains", "c": "Home and lifestyle"}, {"v": "planter", "t": "Ceramic planter", "c": "Home and lifestyle"}, {"v": "rug", "t": "Jute rug", "c": "Home and lifestyle"}, {"v": "storage", "t": "Storage boxes", "c": "Home and lifestyle"}, {"v": "masala", "t": "Garam masala", "c": "Food"}, {"v": "namkeen", "t": "Namkeen", "c": "Food"}, {"v": "ghee", "t": "Desi ghee", "c": "Food"}, {"v": "honey", "t": "Raw honey", "c": "Food"}, {"v": "tea", "t": "Masala chai", "c": "Food"}, {"v": "neckband", "t": "Neckband earphones", "c": "Gadgets"}, {"v": "tripod", "t": "Phone tripod", "c": "Gadgets"}, {"v": "kidsdress", "t": "Kids party dress", "c": "Clothing"}, {"v": "beauty", "t": "Face serum", "c": "Beauty and salon"}, {"v": "anarkali", "t": "Anarkali suit", "c": "Clothing"}, {"v": "speaker", "t": "Bluetooth speaker", "c": "Gadgets"}, {"v": "toys", "t": "Wooden toys", "c": "Home and lifestyle"}, {"v": "yogamat", "t": "Yoga mat", "c": "Home and lifestyle"}, {"v": "jeans", "t": "Wide-leg jeans", "c": "Clothing"}, {"v": "bottle", "t": "Steel bottle", "c": "Home and lifestyle"}, {"v": "powerbank", "t": "Power bank", "c": "Gadgets"}, {"v": "juttis", "t": "Embroidered juttis", "c": "Bags and shoes"}, {"v": "sunscreen", "t": "Sunscreen", "c": "Beauty and salon"}, {"v": "wallclock", "t": "Wall clock", "c": "Home and lifestyle"}, {"v": "bracelet", "t": "Charm bracelet", "c": "Jewellery"}, {"v": "cookware", "t": "Non-stick pan", "c": "Home and lifestyle"}, {"v": "kurta", "t": "Men's kurta", "c": "Clothing"}, {"v": "perfume", "t": "Perfume", "c": "Beauty and salon"}, {"v": "candle", "t": "Scented candle", "c": "Home and lifestyle"}, {"v": "hairdryer", "t": "Hair dryer", "c": "Beauty and salon"}, {"v": "kajal", "t": "Kajal pencil", "c": "Beauty and salon"}, {"v": "smartwatch", "t": "Smartwatch", "c": "Gadgets"}, {"v": "heels", "t": "Block heels", "c": "Bags and shoes"}, {"v": "facewash", "t": "Face wash", "c": "Beauty and salon"}, {"v": "nosering", "t": "Nose pin", "c": "Jewellery"}, {"v": "mixer", "t": "Mini blender", "c": "Home and lifestyle"}, {"v": "ringlight", "t": "Ring light", "c": "Gadgets"}, {"v": "watch", "t": "Women's watch", "c": "Jewellery"}];
 const byV = Object.fromEntries(reels.map(r => [r.v, r]));
 const HERO = "boutique";
-// Shown first in the moving strip: a spread across kinds of shop. The rest open with "See all".
+// "Top picks": a spread across kinds of shop, shown first. Each niche button shows all of that niche's reels.
 const PICKS = ["jhumka", "clothing", "anarkali", "lipstick", "kitchen", "bangles", "saree", "gadget", "jewellery", "choker", "bag", "home",
   "lehenga", "ghee", "mangalsutra", "beauty", "juttis", "dupatta", "masala", "anklet", "perfume", "kurta", "hairoil", "lamp"];
-const SHOW_ALL = true; // false where only the picks' files are present (preview copy)
+const NICHES = [["Top picks", null], ["Jewellery", "Jewellery"], ["Clothing", "Clothing"], ["Beauty", "Beauty and salon"], ["Bags and shoes", "Bags and shoes"], ["Home", "Home and lifestyle"], ["Food", "Food"], ["Gadgets", "Gadgets"]];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const card = (r, eager) => `<figure class="player" data-v="${esc(r.v)}" data-t="${esc(r.t)}"><div class="frame"><img ${eager ? "src" : "data-src"}="v/${esc(r.v)}-s.jpg" width="360" height="640" alt="${esc(r.t)} sample reel, still frame" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><button type="button" aria-label="Play ${esc(r.t)} sample reel with sound"><span></span></button></div><figcaption><b>${esc(r.t)}</b><span>${esc(r.c)}</span></figcaption></figure>`;
 
 $("heroReel").innerHTML = card(byV[HERO], true);
-$("strip").innerHTML = PICKS.map(v => card(byV[v])).join("");
-const rest = reels.filter(r => r.v !== HERO && !PICKS.includes(r.v));
-if (SHOW_ALL) $("more").textContent = `See all ${reels.length} samples`; else $("more").remove();
+const listFor = c => c ? reels.filter(r => r.c === c) : PICKS.map(v => byV[v]);
 
 // Posters load only when near the screen.
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), {rootMargin: "400px"}) : null;
 const lazy = root => root.querySelectorAll("img[data-src]").forEach(i => io ? io.observe(i) : (i.src = i.dataset.src));
 lazy(document);
 
-$("more")?.addEventListener("click", () => {
-  const all = $("all");
-  if (!all.childElementCount) { all.innerHTML = rest.map(r => card(r)).join(""); lazy(all); }
-  all.hidden = !all.hidden;
-  $("more").setAttribute("aria-expanded", String(!all.hidden));
-  $("more").textContent = all.hidden ? `See all ${reels.length} samples` : "Show fewer samples";
-});
+// Niche buttons: one tap swaps the strip to that type of shop.
+const showNiche = i => {
+  current?.querySelector("video")?.pause();
+  const s = $("strip");
+  s.innerHTML = listFor(NICHES[i][1]).map(r => card(r)).join("");
+  s.scrollLeft = 0;
+  lazy(s);
+  $("niches").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+};
+$("niches").innerHTML = NICHES.map(([n, c], i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${n}<small>${listFor(c).length}</small></button>`).join("");
+$("niches").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showNiche(+b.dataset.i); });
 
 // Strip arrows and keys.
 const step = dir => { const s = $("strip"); s.scrollBy({left: dir * s.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
@@ -361,6 +365,7 @@ $("strip").addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1
 
 // One reel plays at a time, with sound. A video loads only when tapped.
 let current = null;
+showNiche(0);
 const label = (fig, v) => fig.querySelector(".frame button").setAttribute("aria-label", (v.paused ? "Play " : "Pause ") + fig.dataset.t + " sample reel");
 const play = fig => {
   let v = fig.querySelector("video");
