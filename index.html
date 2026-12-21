@@ -26,7 +26,7 @@
   --top:#ede3d6;--top-ink:#2e2420;--top-sub:#5e4d43;
   --band:#2e2420;--band-ink:#f5ede3;
   --mark:#a8703f;--mark-ink:#fff;--dot:#9a6234;
-  --cta:#2e2420;--cta-ink:#fff;--cta-icon:#25d366;
+  --cta:#9a6234;--cta-ink:#fff;--cta-icon:#fff;
   --ink:#2e2420;--paper:#fffdfa;--mist:#f6f0e8;--line:#e5d9cb;--muted:#6e5e54;--frame:#e2d6c7;
 }
 [data-look=b]{ /* Blush and rose: soft, for jewellery and fashion */
@@ -68,8 +68,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .logo i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--mark)}
 .logo i::after{content:"";border-left:10px solid var(--mark-ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
 .logo b{color:var(--dot);font-weight:800}
-header a.hw{font-weight:600;font-size:15px;text-decoration:none;color:var(--top-ink);padding:10px 0}
-header a.hw span{color:var(--dot)}
+header a.hw{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-weight:600;font-size:15px;text-decoration:none;background:var(--cta);color:var(--cta-ink);padding:0 16px;border-radius:999px}
+header a.hw span{color:inherit}
+header a.hw svg{width:18px;height:18px;color:var(--cta-icon)}
 
 /* Hero */
 .hero{background:var(--top);color:var(--top-ink);padding:28px 0 0}
@@ -167,7 +168,7 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--top-ink) 15%,transpare
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Cashmere.ads home"><i></i><span>Cashmere<b>.ads</b></span></a>
-    <a class="hw" data-wa="hello" href="https://wa.me/918493849690">Chat on <span>WhatsApp</span></a>
+    <a class="hw" data-wa="hello" href="https://wa.me/918493849690" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
   </div>
 </header>
 
@@ -299,8 +300,9 @@ drawOffer(); setInterval(drawOffer, 60000);
 const reels = [{"v": "boutique", "t": "Boutique ad", "c": "Clothing"}, {"v": "jewellery", "t": "Jewellery shop ad", "c": "Jewellery"}, {"v": "clothing", "t": "Women's clothing ad", "c": "Clothing"}, {"v": "salon", "t": "Salon clip", "c": "Beauty and salon"}, {"v": "bag", "t": "Leather handbag", "c": "Bags and shoes"}, {"v": "kitchen", "t": "Homemade mango pickle", "c": "Food"}, {"v": "lamp", "t": "Table lamp", "c": "Home and lifestyle"}, {"v": "gadget", "t": "Wireless earbuds", "c": "Gadgets"}, {"v": "jhumka", "t": "Oxidised jhumkas", "c": "Jewellery"}, {"v": "bangles", "t": "Glass bangles", "c": "Jewellery"}, {"v": "mangalsutra", "t": "Mangalsutra", "c": "Jewellery"}, {"v": "anklet", "t": "Silver payal", "c": "Jewellery"}, {"v": "choker", "t": "Kundan choker", "c": "Jewellery"}, {"v": "saree", "t": "Silk saree", "c": "Clothing"}, {"v": "coord", "t": "Linen co-ord set", "c": "Clothing"}, {"v": "tshirt", "t": "Oversized tee", "c": "Clothing"}, {"v": "lehenga", "t": "Party lehenga", "c": "Clothing"}, {"v": "shirt", "t": "Men's linen shirt", "c": "Clothing"}, {"v": "dupatta", "t": "Bandhani dupatta", "c": "Clothing"}, {"v": "nightsuit", "t": "Cotton night suit", "c": "Clothing"}, {"v": "lipstick", "t": "Matte lipstick", "c": "Beauty and salon"}, {"v": "hairoil", "t": "Hair oil", "c": "Beauty and salon"}, {"v": "nailpaint", "t": "Nail paint", "c": "Beauty and salon"}, {"v": "facemask", "t": "Clay face mask", "c": "Beauty and salon"}, {"v": "tote", "t": "Canvas tote", "c": "Bags and shoes"}, {"v": "sling", "t": "Sling bag", "c": "Bags and shoes"}, {"v": "backpack", "t": "Laptop backpack", "c": "Bags and shoes"}, {"v": "clutch", "t": "Party clutch", "c": "Bags and shoes"}, {"v": "sneakers", "t": "White sneakers", "c": "Bags and shoes"}, {"v": "home", "t": "Boucle cushion", "c": "Home and lifestyle"}, {"v": "bedsheet", "t": "Cotton bedsheet", "c": "Home and lifestyle"}, {"v": "curtains", "t": "Sheer curtains", "c": "Home and lifestyle"}, {"v": "planter", "t": "Ceramic planter", "c": "Home and lifestyle"}, {"v": "rug", "t": "Jute rug", "c": "Home and lifestyle"}, {"v": "storage", "t": "Storage boxes", "c": "Home and lifestyle"}, {"v": "masala", "t": "Garam masala", "c": "Food"}, {"v": "namkeen", "t": "Namkeen", "c": "Food"}, {"v": "ghee", "t": "Desi ghee", "c": "Food"}, {"v": "honey", "t": "Raw honey", "c": "Food"}, {"v": "tea", "t": "Masala chai", "c": "Food"}, {"v": "neckband", "t": "Neckband earphones", "c": "Gadgets"}, {"v": "tripod", "t": "Phone tripod", "c": "Gadgets"}, {"v": "kidsdress", "t": "Kids party dress", "c": "Clothing"}, {"v": "beauty", "t": "Face serum", "c": "Beauty and salon"}, {"v": "anarkali", "t": "Anarkali suit", "c": "Clothing"}, {"v": "speaker", "t": "Bluetooth speaker", "c": "Gadgets"}, {"v": "toys", "t": "Wooden toys", "c": "Home and lifestyle"}, {"v": "yogamat", "t": "Yoga mat", "c": "Home and lifestyle"}, {"v": "jeans", "t": "Wide-leg jeans", "c": "Clothing"}, {"v": "bottle", "t": "Steel bottle", "c": "Home and lifestyle"}, {"v": "powerbank", "t": "Power bank", "c": "Gadgets"}, {"v": "juttis", "t": "Embroidered juttis", "c": "Bags and shoes"}, {"v": "sunscreen", "t": "Sunscreen", "c": "Beauty and salon"}, {"v": "wallclock", "t": "Wall clock", "c": "Home and lifestyle"}, {"v": "bracelet", "t": "Charm bracelet", "c": "Jewellery"}, {"v": "cookware", "t": "Non-stick pan", "c": "Home and lifestyle"}, {"v": "kurta", "t": "Men's kurta", "c": "Clothing"}, {"v": "perfume", "t": "Perfume", "c": "Beauty and salon"}, {"v": "candle", "t": "Scented candle", "c": "Home and lifestyle"}, {"v": "hairdryer", "t": "Hair dryer", "c": "Beauty and salon"}, {"v": "kajal", "t": "Kajal pencil", "c": "Beauty and salon"}, {"v": "smartwatch", "t": "Smartwatch", "c": "Gadgets"}, {"v": "heels", "t": "Block heels", "c": "Bags and shoes"}, {"v": "facewash", "t": "Face wash", "c": "Beauty and salon"}, {"v": "nosering", "t": "Nose pin", "c": "Jewellery"}, {"v": "mixer", "t": "Mini blender", "c": "Home and lifestyle"}, {"v": "ringlight", "t": "Ring light", "c": "Gadgets"}, {"v": "watch", "t": "Women's watch", "c": "Jewellery"}];
 const byV = Object.fromEntries(reels.map(r => [r.v, r]));
 const HERO = "boutique";
-// Shown first: one strong reel from each kind of shop.
-const PICKS = ["jhumka", "clothing", "anarkali", "lipstick", "kitchen", "bangles", "saree", "gadget", "jewellery", "choker", "bag", "home"];
+// Shown first in the moving strip: a spread across kinds of shop. The rest open with "See all".
+const PICKS = ["jhumka", "clothing", "anarkali", "lipstick", "kitchen", "bangles", "saree", "gadget", "jewellery", "choker", "bag", "home",
+  "lehenga", "ghee", "mangalsutra", "beauty", "juttis", "dupatta", "masala", "anklet", "perfume", "kurta", "hairoil", "lamp"];
 const SHOW_ALL = true; // false where only the picks' files are present (preview copy)
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
