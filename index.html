@@ -7,7 +7,7 @@
 <meta name="description" content="Cashmere Ads makes AI reels, handles social media and runs Instagram and Facebook ads for jewellery shops, boutiques, clothing stores, salons and other businesses. First sample reel free.">
 <meta property="og:title" content="Cashmere Ads: AI reels, social media and ads">
 <meta property="og:description" content="Send one product photo and get your first sample reel free. For jewellery, boutique, clothing, salon or any other business.">
-<meta property="og:image" content="https://reelkaro.github.io/v/saree.jpg">
+<meta property="og:image" content="https://reelkaro.github.io/v/boutique.jpg">
 <meta property="og:url" content="https://reelkaro.github.io/">
 <meta property="og:site_name" content="Cashmere Ads">
 <meta property="og:type" content="website">
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='8' fill='%23c93a17'/%3E%3Cpath d='M10 7l9 6-9 6z' fill='white'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cashmere Ads","url":"https://reelkaro.github.io/","image":"https://reelkaro.github.io/v/saree.jpg","telephone":"+918493849690","areaServed":"IN","knowsLanguage":["hi","en"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI videos and reels"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media handling"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Instagram and Facebook ads"}}]}</script>
-<link rel="preload" as="image" href="v/hero-s.jpg" imagesrcset="v/hero-s.jpg 360w, v/hero.jpg 540w" imagesizes="(min-width: 900px) 360px, 78vw" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cashmere Ads","url":"https://reelkaro.github.io/","image":"https://reelkaro.github.io/v/boutique.jpg","telephone":"+918493849690","areaServed":"IN","knowsLanguage":["hi","en"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI videos and reels"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media handling"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Instagram and Facebook ads"}}]}</script>
+<link rel="preload" as="image" href="v/boutique-s.jpg" imagesrcset="v/boutique-s.jpg 360w, v/boutique.jpg 540w" imagesizes="(min-width: 900px) 360px, 78vw" fetchpriority="high">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff8f3,#170b11);--ink:light-dark(#22111a,#f7ede8);--mut:light-dark(#6c5861,#c3afb6);--line:light-dark(#ecdcd4,#3a2530);--card:light-dark(#ffffff,#21121a);--blush:light-dark(#fce8df,#2a1520);--wine:#2b0f1e;--co:#c93a17;--co2:#a92f12;--focus:light-dark(#22111a,#ffffff)}
 *{box-sizing:border-box;min-width:0}
@@ -237,9 +237,9 @@ body.playing .wa{opacity:0;pointer-events:none}
 <section class="band" id="work" style="padding-top:0"><div class="wrap">
 <p class="kick">Concept demos</p>
 <h2>See what your reel could look like.</h2>
-<p class="lead">Three more concept demos from different categories. Tap to play with sound.</p>
+<p class="lead">Made for jewellery, clothing and salon businesses. Tap to play with sound.</p>
 <div class="fgrid" id="featured"></div>
-<div class="note"><b>About these demos</b>These are concept demos made from written briefs for generic products. They are not client work and were not made from real product photos. They have captions and ambient sound only; your reel includes the voiceover you choose. All scenes, people and voices are AI-generated.</div>
+<div class="note"><b>About these demos</b>These are our own concept demos. They are not client work and were not made from real product photos. All scenes, people and voices are AI-generated.</div>
 <div class="more-row"><button type="button" class="btn ghost" id="allBtn" aria-expanded="false" aria-controls="all">Browse demos</button></div>
 <div id="all" hidden>
 <h3 id="allHead" tabindex="-1">More concept demos</h3>
@@ -326,19 +326,18 @@ const OFFER = {
 const offerLive = () => Date.now() < OFFER.endsAt;
 const BULK_MIN = 20;
 
-const reels = [{"v": "beauty", "t": "Face serum", "c": "Beauty"}, {"v": "home", "t": "Boucle cushion", "c": "Home"}, {"v": "gadget", "t": "Wireless earbuds", "c": "Gadgets"}, {"v": "bag", "t": "Leather handbag", "c": "Bags"}, {"v": "kitchen", "t": "Homemade mango pickle", "c": "Food"}, {"v": "saree", "t": "Silk saree", "c": "Fashion"}, {"v": "anarkali", "t": "Anarkali suit", "c": "Fashion"}, {"v": "jhumka", "t": "Oxidised jhumkas", "c": "Jewellery"}, {"v": "lipstick", "t": "Matte lipstick", "c": "Beauty"}, {"v": "lamp", "t": "Table lamp", "c": "Home"}, {"v": "speaker", "t": "Bluetooth speaker", "c": "Gadgets"}, {"v": "tote", "t": "Canvas tote", "c": "Bags"}, {"v": "sneakers", "t": "White sneakers", "c": "Footwear"}, {"v": "masala", "t": "Garam masala", "c": "Food"}, {"v": "toys", "t": "Wooden toys", "c": "Kids"}, {"v": "yogamat", "t": "Yoga mat", "c": "Fitness"}, {"v": "jeans", "t": "Wide-leg jeans", "c": "Fashion"}, {"v": "coord", "t": "Linen co-ord set", "c": "Fashion"}, {"v": "bangles", "t": "Glass bangles", "c": "Jewellery"}, {"v": "kajal", "t": "Kajal pencil", "c": "Beauty"}, {"v": "bedsheet", "t": "Cotton bedsheet", "c": "Home"}, {"v": "smartwatch", "t": "Smartwatch", "c": "Gadgets"}, {"v": "sling", "t": "Sling bag", "c": "Bags"}, {"v": "heels", "t": "Block heels", "c": "Footwear"}, {"v": "namkeen", "t": "Namkeen", "c": "Food"}, {"v": "kidsdress", "t": "Kids party dress", "c": "Kids"}, {"v": "bottle", "t": "Steel bottle", "c": "Fitness"}, {"v": "tshirt", "t": "Oversized tee", "c": "Fashion"}, {"v": "mangalsutra", "t": "Mangalsutra", "c": "Jewellery"}, {"v": "facewash", "t": "Face wash", "c": "Beauty"}, {"v": "curtains", "t": "Sheer curtains", "c": "Home"}, {"v": "powerbank", "t": "Power bank", "c": "Gadgets"}, {"v": "backpack", "t": "Laptop backpack", "c": "Bags"}, {"v": "juttis", "t": "Embroidered juttis", "c": "Footwear"}, {"v": "ghee", "t": "Desi ghee", "c": "Food"}, {"v": "lehenga", "t": "Party lehenga", "c": "Fashion"}, {"v": "anklet", "t": "Silver payal", "c": "Jewellery"}, {"v": "sunscreen", "t": "Sunscreen", "c": "Beauty"}, {"v": "planter", "t": "Ceramic planter", "c": "Home"}, {"v": "neckband", "t": "Neckband earphones", "c": "Gadgets"}, {"v": "clutch", "t": "Party clutch", "c": "Bags"}, {"v": "honey", "t": "Raw honey", "c": "Food"}, {"v": "shirt", "t": "Men's linen shirt", "c": "Fashion"}, {"v": "nosering", "t": "Nose pin", "c": "Jewellery"}, {"v": "hairoil", "t": "Hair oil", "c": "Beauty"}, {"v": "wallclock", "t": "Wall clock", "c": "Home"}, {"v": "tripod", "t": "Phone tripod", "c": "Gadgets"}, {"v": "tea", "t": "Masala chai", "c": "Food"}, {"v": "dupatta", "t": "Bandhani dupatta", "c": "Fashion"}, {"v": "bracelet", "t": "Charm bracelet", "c": "Jewellery"}, {"v": "nailpaint", "t": "Nail paint", "c": "Beauty"}, {"v": "rug", "t": "Jute rug", "c": "Home"}, {"v": "mixer", "t": "Mini blender", "c": "Gadgets"}, {"v": "cookware", "t": "Non-stick pan", "c": "Food"}, {"v": "kurta", "t": "Men's kurta", "c": "Fashion"}, {"v": "choker", "t": "Kundan choker", "c": "Jewellery"}, {"v": "perfume", "t": "Perfume", "c": "Beauty"}, {"v": "candle", "t": "Scented candle", "c": "Home"}, {"v": "ringlight", "t": "Ring light", "c": "Gadgets"}, {"v": "nightsuit", "t": "Cotton night suit", "c": "Fashion"}, {"v": "watch", "t": "Women's watch", "c": "Jewellery"}, {"v": "facemask", "t": "Clay face mask", "c": "Beauty"}, {"v": "storage", "t": "Storage boxes", "c": "Home"}, {"v": "hairdryer", "t": "Hair dryer", "c": "Beauty"}];
+const reels = [{"v": "boutique", "t": "Boutique ad", "c": "Boutique"}, {"v": "jewellery", "t": "Jewellery shop ad", "c": "Jewellery"}, {"v": "clothing", "t": "Women's clothing ad", "c": "Clothing"}, {"v": "salon", "t": "Salon clip", "c": "Salon"}];
 const byV = Object.fromEntries(reels.map(r => [r.v, r]));
-// Chosen after watching each clip in full. Jhumkas were the first choice for the hero, but the earring
-// changes from a hook to a stud with a chain at about 3 s, so Bandhani dupatta is the hero.
-const HERO = {v: "dupatta", fmt: "Fabric reveal against the evening light · 10&nbsp;s"};
+// Demo files live in v/ in this repository, so a rebuild never depends on another site.
+const HERO = {v: "boutique", fmt: "Hinglish voiceover and captions · 31&nbsp;s"};
 const FEATURED = [
-  {v: "bag", fmt: "Walk-in, then the clasp and leather grain up close · 10&nbsp;s"},
-  {v: "lamp", fmt: "Lamp switched on at a bedside table · 10&nbsp;s"},
-  {v: "home", fmt: "Cushion placed on a sofa, then a texture close-up · 10&nbsp;s"}
+  {v: "jewellery", fmt: "Hinglish voiceover and captions · 25&nbsp;s"},
+  {v: "clothing", fmt: "Hinglish voiceover and captions · 24&nbsp;s"},
+  {v: "salon", fmt: "Single scene, natural sound · 4&nbsp;s"}
 ];
 // Not shown publicly. Files stay in the build for possible reuse.
-const REWORK = ["beauty","anarkali","speaker","toys","yogamat","smartwatch","bottle","facewash","juttis","sunscreen","wallclock","bracelet","mixer","kurta","perfume","candle","ringlight","watch","hairdryer"]; // held for rework
-const UNLISTED = ["jeans","kajal","heels","powerbank","nosering","cookware"]; // removed from public listings
+const REWORK = []; // held for rework
+const UNLISTED = []; // removed from public listings
 const PUBLIC = reels.filter(r => !REWORK.includes(r.v) && !UNLISTED.includes(r.v));
 const SHOWN = new Set([HERO.v, ...FEATURED.map(f => f.v)]);
 const BROWSE = PUBLIC.filter(r => !SHOWN.has(r.v)); // featured set is not repeated in the browse list
@@ -399,7 +398,7 @@ document.addEventListener('click', e => {
 // Below-the-fold posters load only when they come within 300 px of the screen.
 const lazyIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = e.target; i.srcset = i.dataset.srcset; i.src = i.dataset.src; lazyIO.unobserve(i); }), {rootMargin: '300px 0px'}) : null;
 const watchPosters = root => root.querySelectorAll('img[data-src]').forEach(i => lazyIO ? lazyIO.observe(i) : (i.srcset = i.dataset.srcset, i.src = i.dataset.src));
-$('heroMedia').innerHTML = playerHTML(byV[HERO.v], {eager: true, poster: 'hero', fmt: HERO.fmt, sizes: '(min-width: 900px) 360px, 78vw'});
+$('heroMedia').innerHTML = playerHTML(byV[HERO.v], {eager: true, fmt: HERO.fmt, sizes: '(min-width: 900px) 360px, 78vw'});
 $('featured').innerHTML = FEATURED.map(f => playerHTML(byV[f.v], {fmt: f.fmt, sizes: '(min-width: 700px) 340px, 78vw'})).join('');
 watchPosters($('featured'));
 
@@ -452,7 +451,8 @@ const faqs = [
 ["How does payment work?","We confirm the script with you first. For paid reels, UPI details are shared on WhatsApp before production starts."]
 ];
 $('faqs').innerHTML = faqs.map(([q,a],i) => `<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
-$('cat').innerHTML = [...new Set(reels.map(r => r.c))].concat(['Salon', 'Local service', 'Other']).map(c => `<option>${c}</option>`).join('');
+$('allBtn').parentElement.hidden = !BROWSE.length;
+$('cat').innerHTML = ['Jewellery', 'Boutique', 'Clothing', 'Salon', 'Beauty', 'Home', 'Food', 'Gadgets', 'Bags and footwear', 'Local service', 'Other'].map(c => `<option>${c}</option>`).join('');
 $('yr').textContent = new Date().getFullYear();
 
 // Every order button picks its plan in the form.
