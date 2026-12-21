@@ -119,12 +119,13 @@ header a.hw svg{width:18px;height:18px;color:var(--cta-icon)}
 .grid .frame button span{width:52px;height:52px;margin:-26px 0 0 -26px}
 .morebtn{margin-top:26px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:600 16px Hind,sans-serif;cursor:pointer}
 .morebtn[hidden]{display:none}
-.niches{display:flex;gap:8px;overflow-x:auto;padding:22px 20px 4px;margin:0 -20px;scrollbar-width:none}
-.niches::-webkit-scrollbar{display:none}
-.niches button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Hind,sans-serif;cursor:pointer;white-space:nowrap}
-.niches button small{font-weight:500;color:var(--muted);margin-left:6px}
+/* Type-of-shop buttons: 4 across, 2 rows on phones, all visible without scrolling */
+.niches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.niches button{min-height:38px;padding:0 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--mist);color:var(--ink);font:600 14px/1.1 Hind,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.niches button:hover{border-color:var(--mark)}
 .niches button[aria-pressed=true]{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
-.niches button[aria-pressed=true] small{color:inherit;opacity:.8}
+@media(min-width:860px){.niches{grid-template-columns:repeat(8,auto);justify-content:start}.niches button{padding:0 16px}}
+#samples{padding-top:44px}
 .note{margin-top:20px;font-size:14px;color:var(--muted);max-width:60ch}
 
 /* Steps */
@@ -207,7 +208,7 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--top-ink) 15%,transpare
   <section class="sec" id="samples">
     <div class="wrap">
       <h2>Reels like these, for your product</h2>
-      <p class="lead">Pick your type of shop, then tap a reel to play it with sound.</p>
+      <p class="lead">Pick your type of shop. Tap a reel to play it with sound.</p>
       <div class="niches" id="niches" role="group" aria-label="Show reels for a type of shop"></div>
       <div class="grid" id="grid"></div>
       <button type="button" class="morebtn" id="more"></button>
@@ -304,7 +305,7 @@ const HERO = "boutique";
 // "Top picks": a spread across kinds of shop, shown first. Each niche button shows all of that niche's reels.
 const PICKS = ["jhumka", "clothing", "anarkali", "lipstick", "kitchen", "bangles", "saree", "gadget", "jewellery", "choker", "bag", "home",
   "lehenga", "ghee", "mangalsutra", "beauty", "juttis", "dupatta", "masala", "anklet", "perfume", "kurta", "hairoil", "lamp"];
-const NICHES = [["Top picks", null], ["Jewellery", "Jewellery"], ["Clothing", "Clothing"], ["Beauty", "Beauty and salon"], ["Bags and shoes", "Bags and shoes"], ["Home", "Home and lifestyle"], ["Food", "Food"], ["Gadgets", "Gadgets"]];
+const NICHES = [["Top picks", null], ["Jewellery", "Jewellery"], ["Clothing", "Clothing"], ["Beauty", "Beauty and salon"], ["Bags", "Bags and shoes"], ["Home", "Home and lifestyle"], ["Food", "Food"], ["Gadgets", "Gadgets"]];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const card = (r, eager) => `<figure class="player" data-v="${esc(r.v)}" data-t="${esc(r.t)}"><div class="frame"><img ${eager ? "src" : "data-src"}="v/${esc(r.v)}-s.jpg" width="360" height="640" alt="${esc(r.t)} sample reel, still frame" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><button type="button" aria-label="Play ${esc(r.t)} sample reel with sound"><span></span></button></div><figcaption><b>${esc(r.t)}</b><span>${esc(r.c)}</span></figcaption></figure>`;
@@ -330,7 +331,7 @@ const drawGrid = () => {
   $("more").textContent = `Show ${Math.min(PAGE, left)} more`;
   $("niches").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === niche)));
 };
-$("niches").innerHTML = NICHES.map(([n, c], i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${n}<small>${listFor(c).length}</small></button>`).join("");
+$("niches").innerHTML = NICHES.map(([n, c], i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${n}</button>`).join("");
 $("niches").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { niche = +b.dataset.i; shown = PAGE; drawGrid(); } });
 $("more").addEventListener("click", () => { shown += PAGE; drawGrid(); });
 
