@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cashmere.ads: send one photo, get a reel for your shop</title>
-<meta name="description" content="DM one product photo on Instagram and get a Hinglish reel for your shop's Instagram and Facebook. Your first reel is free.">
+<title>Cashmere.ads: product reels, Meta ads and Google ads for your shop</title>
+<meta name="description" content="DM one product photo on Instagram and get a Hinglish reel for your shop's Instagram and Facebook. Your first reel is free. We also run Meta ads, Google ads and Instagram pages.">
 <meta property="og:title" content="Cashmere.ads: send one photo, get a reel">
-<meta property="og:description" content="Hinglish reels for small shops, made from one product photo. Your first reel is free.">
+<meta property="og:description" content="Hinglish reels, Meta ads and Google ads for small shops. Your first reel is free.">
 <meta property="og:image" content="https://cashmereads.github.io/v/boutique.jpg">
 <meta property="og:url" content="https://cashmereads.github.io/">
 <meta property="og:site_name" content="Cashmere.ads">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='8' fill='%232e2420'/%3E%3Cpath d='M10 7l9 6-9 6z' fill='%23ede3d6'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cashmere.ads","url":"https://cashmereads.github.io/","image":"https://cashmereads.github.io/v/boutique.jpg","telephone":"+918493849690","areaServed":"IN","knowsLanguage":["hi","en"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI product reels"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media handling"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Instagram and Facebook ads"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cashmere.ads","url":"https://cashmereads.github.io/","image":"https://cashmereads.github.io/v/boutique.jpg","telephone":"+918493849690","areaServed":"IN","knowsLanguage":["hi","en"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI product reels"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media handling"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Meta ads (Instagram and Facebook)"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Google ads"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Product promotion"}}]}</script>
 <link rel="preload" as="image" href="v/boutique-s.jpg" fetchpriority="high">
 <style>
 /* Three colour looks. Pick one by setting data-look on <html>: a, b or c. */
@@ -136,11 +136,14 @@ header a.hw svg{width:18px;height:18px;color:var(--cta-icon)}
 .steps li p{color:var(--muted);margin-top:4px;font-size:16px}
 @media(min-width:860px){.steps ol{grid-template-columns:repeat(3,1fr)}.steps li{grid-template-columns:1fr}}
 
-/* Also */
-.also{border-bottom:1px solid var(--line)}
-.also .wrap{display:grid;gap:16px}
-.also a.txt{font-weight:600;color:var(--ink);text-underline-offset:4px}
-@media(min-width:860px){.also .wrap{grid-template-columns:1fr auto;align-items:center}}
+/* Services */
+.serv{padding-top:0}
+.serv ul{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+.serv li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.serv li p{color:var(--muted);font-size:16px;max-width:60ch}
+.serv .tag{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--mark);color:var(--mark-ink);font:600 13px/1.3 Hind,sans-serif;vertical-align:3px}
+.serv .ask{display:inline-flex;align-items:center;text-decoration:none;margin-top:20px}
+@media(min-width:860px){.serv li{grid-template-columns:300px 1fr;align-items:baseline;gap:24px}}
 
 /* FAQ */
 .faq details{border-bottom:1px solid var(--line)}
@@ -180,7 +183,7 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--top-ink) 15%,transpare
     <div class="wrap">
       <div>
         <h1>Ek photo bhejo. Reel hum banayenge.</h1>
-        <p class="sub">Hinglish reels for your shop's Instagram and Facebook, with voiceover, captions and a cover. Your first reel is free.</p>
+        <p class="sub">Hinglish reels for your shop's Instagram and Facebook, with voiceover, captions and a cover. Your first reel is free. We run your Meta and Google ads too.</p>
         <div class="act">
           <a class="go" id="heroCta" data-wa="free" href="#"><svg aria-hidden="true"><use href="#ig"/></svg>DM us for a free reel</a>
           <small>Send your product photo in an Instagram DM. No payment needed, and you approve the script before we make it.</small>
@@ -216,24 +219,30 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--top-ink) 15%,transpare
     </div>
   </section>
 
+  <section class="sec serv" id="services">
+    <div class="wrap">
+      <h2>Reels bhi. Ads bhi. Page bhi.</h2>
+      <p class="lead">Start with a free reel, then add what your business needs.</p>
+      <ul>
+        <li><h3>Product reels <span class="tag">First one free</span></h3><p>A Hinglish reel made from your product photo.</p></li>
+        <li><h3>Product promotion</h3><p>Pick one product. We make its reel and run it as an ad to the people you want to reach.</p></li>
+        <li><h3>Meta ads</h3><p>Instagram and Facebook ads that bring people to your DMs, WhatsApp or website.</p></li>
+        <li><h3>Google ads</h3><p>Show up when people search for what you sell. We can run YouTube ads too.</p></li>
+        <li><h3>Instagram page handling</h3><p>We plan and post reels, photos and captions on your page.</p></li>
+      </ul>
+      <p class="note">Your ad budget is separate from our fee. We confirm the fee in chat before you pay.</p>
+      <a class="morebtn ask" data-wa="more" href="#">Ask us about ads</a>
+    </div>
+  </section>
+
   <section class="sec steps" id="how">
     <div class="wrap">
-      <h2>3 simple steps</h2>
+      <h2>Your reel in 3 simple steps</h2>
       <ol>
         <li><div><h3>DM us a product photo</h3><p>One clear photo on Instagram is enough. Two to four angles give a closer match.</p></div></li>
         <li><div><h3>Approve the script</h3><p>We write the hook, voiceover and captions from your real product details, with no made-up claims.</p></div></li>
         <li><div><h3>Get your reel</h3><p>Video, cover and caption arrive in your DMs, 2 to 4 days after you approve the script.</p></div></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="sec also">
-    <div class="wrap">
-      <div>
-        <h3>Need more than reels?</h3>
-        <p class="lead">We can also run your Instagram page and set up Instagram and Facebook ads. Your ad budget is separate.</p>
-      </div>
-      <a class="txt" data-wa="more" href="#">Ask us about pages and ads</a>
     </div>
   </section>
 
@@ -254,7 +263,7 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--top-ink) 15%,transpare
   </section>
 </main>
 
-<footer><div class="wrap">© <span id="yr">2026</span> Cashmere.ads. AI reels for small shops and businesses.</div></footer>
+<footer><div class="wrap">© <span id="yr">2026</span> Cashmere.ads. Reels and ads for small shops and businesses.</div></footer>
 
 <div class="stick" id="stick" aria-hidden="true">
   <a class="go" data-wa="free" href="#" tabindex="-1"><svg aria-hidden="true"><use href="#ig"/></svg>DM us for a free reel</a>
@@ -280,7 +289,7 @@ const live = () => Date.now() < OFFER.endsAt;
 const MSG = {
   free: "Hi Cashmere.ads, mujhe free sample reel chahiye. Product ki photo is chat mein bhej rahe hain.",
   hello: "Hi Cashmere.ads, mujhe reels ke baare mein jaanna hai.",
-  more: "Hi Cashmere.ads, mujhe Instagram page handling aur ads ke baare mein jaanna hai.",
+  more: "Hi Cashmere.ads, mujhe Meta ads, Google ads aur page handling ke baare mein jaanna hai.",
   bulk: "Hi Cashmere.ads, mujhe 20+ reels ka bulk price chahiye."
 };
 const waLink = k => CONTACT === "whatsapp" ? "https://wa.me/" + WA + "?text=" + encodeURIComponent(MSG[k] || MSG.hello) : "https://ig.me/m/" + IG;
@@ -382,7 +391,9 @@ const faqs = [
   ["Will it look exactly like my product?", () => "We check each scene against your photos for colour, print, shape, buttons, stones and borders, and redo scenes that don't match before delivery. If a detail isn't clear in your photos, we ask for more first."],
   ["How do I pay?", () => "You approve the script first. For paid reels, we share UPI details in chat before we start making them."],
   ["Are real people in the videos?", () => "No. The people, rooms and voices are AI-generated, so no real influencer appears in or endorses your product. Instagram asks for realistic AI content to be labelled, and we recommend using its AI label."],
-  ["Can I use the reels as ads?", () => "Yes, on your own pages and in your ads. Tell us if you plan to run ads, so we use music and voices that are cleared for that."]
+  ["Can I use the reels as ads?", () => "Yes, on your own pages and in your ads. Tell us if you plan to run ads, so we use music and voices that are cleared for that."],
+  ["How do Meta and Google ads work?", () => "DM us your product, your city or area, and the daily budget you have in mind. We suggest where to run the ads and confirm our fee before you pay. Your ad budget is separate. No one can promise a fixed number of orders, and we won't either."],
+  ["Do I need a website to run ads?", () => "Not for Meta ads, which can send people to your Instagram DMs or WhatsApp. Google ads usually need a website or page to send people to. DM us what you have and we'll tell you what fits."]
 ];
 $("faqs").innerHTML = faqs.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${a()}</p></details>`).join("");
 $("yr").textContent = new Date().getFullYear();
