@@ -290,9 +290,8 @@ wire(document);
 // Offer text switches by itself when the launch price ends.
 const drawOffer = () => {
   if (live()) {
-    const d = Math.max(1, Math.ceil((OFFER.endsAt - Date.now()) / 864e5));
     $("priceBig").textContent = `First reel free, then ${OFFER.price} a reel`;
-    $("priceLine").innerHTML = `The ${OFFER.price} launch price ends ${OFFER.ends} (${d} day${d === 1 ? "" : "s"} left). One free reel per shop. Need 20+ reels? <a data-wa="bulk" href="#">Ask for a bulk price</a>.`;
+    $("priceLine").innerHTML = `Launch price: ${OFFER.price} a reel. One free reel per shop. Need 20+ reels? <a data-wa="bulk" href="#">Ask for a bulk price</a>.`;
   } else {
     $("priceBig").textContent = "First reel free";
     $("priceLine").innerHTML = `One free reel per shop. For more reels, we confirm the price in chat before you pay. <a data-wa="bulk" href="#">Ask for a price</a>.`;
@@ -378,7 +377,7 @@ document.addEventListener("click", e => { const b = e.target.closest(".frame but
 
 // FAQ.
 const faqs = [
-  ["Is the first reel really free?", () => live() ? `Yes. One free reel per shop, with no payment details needed. If you like it, more reels are ${OFFER.price} each until ${OFFER.ends}.` : "Yes. One free reel per shop, with no payment details needed. For more reels, we confirm the price in chat before you pay."],
+  ["Is the first reel really free?", () => live() ? `Yes. One free reel per shop, with no payment details needed. If you like it, more reels are ${OFFER.price} each.` : "Yes. One free reel per shop, with no payment details needed. For more reels, we confirm the price in chat before you pay."],
   ["Do I need to send the product?", () => "No. We work from your photos or product link. Nothing is shipped and there's no shoot."],
   ["Will it look exactly like my product?", () => "We check each scene against your photos for colour, print, shape, buttons, stones and borders, and redo scenes that don't match before delivery. If a detail isn't clear in your photos, we ask for more first."],
   ["How do I pay?", () => "You approve the script first. For paid reels, we share UPI details in chat before we start making them."],
